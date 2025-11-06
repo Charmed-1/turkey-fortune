@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Turkey Gem Fortune Teller</title>
+<style>
+  /* Page layout */
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:#fdf6e3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+  }
+
+  /* Container for the turkey */
+  .turkey {
+    position:relative;
+    width:200px;
+    height:250px;
+    perspective:800px;               /* gives the 3‑D flip effect */
+    cursor:pointer;
+  }
+
+  /* The flipping card – front = turkey, back = fortune */
+  .card {
+    width:100%;
+    height:100%;
+    position:absolute;
+    transform-style:preserve-3d;
+    transition:transform 0.6s;
+  }
+
+  .turkey:hover .card {               /* optional hover hint */
+    transform: rotateY(20deg);
+  }
+
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  /* Front side – the turkey drawing */
+  .front, .back {
+    backface-visibility:hidden;
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,.2);
+  }
+
+  .front {
+    background:#ffcc80;               /* turkey body colour */
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:30px;
+  }
+
+  /* Simple turkey head */
+  .head {
+    width:70px;
+    height:70px;
+    background:#d2691e;
+    border-radius:50%;
+    position:relative;
+  }
+  .head::after {                     /* beak */
+    content:"";
+    position:absolute;
+    bottom:-10px; left:50%; transform:translateX(-50%);
+    width:0; height:0;
+    border-left:8px solid transparent;
+    border-right:8px solid transparent;
+    border-top:12px solid #ffb347;
+  }
+  .eye {
+    width:10px; height:10px;
+    background:#fff;
+    border-radius:50%;
+    position:absolute;
+    top:22px;
+  }
+  .eye.left  { left:18px; }
+  .eye.right { right:18px; }
+
+  /* Feather strip – just decorative bars */
+  .feather-strip {
+    width:90%;
+    height:15px;
+    background:linear-gradient(90deg,
+      #ff7043 0%, #ffab40 25%, #ffd54f 50%,
+      #ffab40 75%, #ff7043 100%);
+    margin-top:12px;
+    border-radius:8px;
+  }
+
+  /* Back side – fortune text */
+  .back {
+    background:#e0f7fa;
+    transform:rotateY(180deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    text-align:center;
+    font-size:1.1rem;
+    line-height:1.4;
+    color:#006064;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="turkey" id="turkey">
+  <div class="card" id="card">
+    <!-- Front – turkey -->
+    <div class="front">
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+      </div>
+      <div class="feather-strip"></div>
+      <div class="feather-strip"></div>
+      <div class="feather-strip"></div>
+    </div>
+
+    <!-- Back – fortune -->
+    <div class="back" id="fortune">Click the turkey!</div>
+  </div>
+</div>
+
+<script>
+  // ----- Gem fortunes -------------------------------------------------
+  const fortunes = [
+    "A sapphire of calm will wash over you today.",
+    "Your next adventure shines like a ruby.",
+    "Emerald thoughts will guide your decisions.",
+    "A hidden amethyst will bring unexpected insight.",
+    "Topaz optimism fuels your upcoming project.",
+    "A pearl of wisdom appears when you least expect it.",
+    "Citrine energy brightens your path forward.",
+    "A quartz clarity clears the fog around you."
+  ];
+
+  const turkey = document.getElementById('turkey');
+  const card   = document.getElementById('card');
+  const back   = document.getElementById('fortune');
+
+  turkey.addEventListener('click', () => {
+    // Pick a random fortune each time the turkey is clicked
+    const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+    back.textContent = random;
+
+    // Flip the card (add/remove the 'flipped' class)
+    card.classList.toggle('flipped');
+  });
+</script>
+
+</body>
+</html>
